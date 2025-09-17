@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pokémon Lendários - Legends Arceus</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f0f4f8;
+      margin: 0;
+      padding: 20px;
+    }
+    h1 {
+      text-align: center;
+      color: #2c3e50;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+      background-color: white;
+    }
+    th, td {
+      padding: 12px;
+      border: 1px solid #ddd;
+      text-align: left;
+      vertical-align: middle;
+    }
+    th {
+      background-color: #3498db;
+      color: white;
+      cursor: pointer;
+    }
+    tr:hover {
+      background-color: #f2f2f2;
+    }
+    img.pokemon-icon {
+      width: 32px;
+      height: 32px;
+      vertical-align: middle;
+      margin-right: 8px;
+    }
+    @media (max-width: 600px) {
+      table, thead, tbody, th, td, tr {
+        display: block;
+      }
+      thead {
+        display: none;
+      }
+      tr {
+        margin-bottom: 15px;
+      }
+      td {
+        border: none;
+        position: relative;
+        padding-left: 50%;
+      }
+      td::before {
+        position: absolute;
+        left: 10px;
+        top: 12px;
+        white-space: nowrap;
+        font-weight: bold;
+      }
+      td:nth-of-type(1)::before { content: "Pokémon"; }
+      td:nth-of-type(2)::before { content: "Nível"; }
+      td:nth-of-type(3)::before { content: "Localização / Missão"; }
+      td:nth-of-type(4)::before { content: "Dica de Captura"; }
+    }
+  </style>
+</head>
+<body>
+
+<h1>Pokémon Lendários - Legends Arceus</h1>
+
+<table id="legendaryTable">
+  <thead>
+    <tr>
+      <th onclick="sortTable(0)">Pokémon</th>
+      <th onclick="sortTable(1)">Nível</th>
+      <th onclick="sortTable(2)">Localização / Missão</th>
+      <th onclick="sortTable(3)">Dica de Captura</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><img src="https://img.pokemondb.net/sprites/home/normal/dialga.png" class="pokemon-icon" alt="Dialga">Dialga</td>
+      <td>65</td>
+      <td>História principal - Templo de Sinnoh</td>
+      <td>Use Ultra Balls após enfraquecer. Evite ataques tipo Dragão.</td>
+    </tr>
+    <tr>
+      <td><img src="https://img.pokemondb.net/sprites/home/normal/palkia.png" class="pokemon-icon" alt="Palkia">Palkia</td>
+      <td>65</td>
+      <td>História principal - Templo de Sinnoh</td>
+      <td>Use status como Sleep ou Paralysis para facilitar a captura.</td>
+    </tr>
+    <tr>
+      <td><img src="https://img.pokemondb.net/sprites/home/normal/manaphy.png" class="pokemon-icon" alt="Manaphy">Manaphy & Phione</td>
+      <td>50</td>
+      <td>Pedido "The Sea’s Legend" - Cobalt Coastlands</td>
+      <td>Use Stealth Spray para se aproximar sem ser visto.</td>
+    </tr>
+    <tr>
+      <td><img src="https://img.pokemondb.net/sprites/home/normal/uxie.png" class="pokemon-icon" alt="Uxie">Uxie / Mesprit / Azelf</td>
+      <td>70</td>
+      <td>Missão "Plates of the Lakes" - Lagos de Hisui</td>
+      <td>Use Jet Balls e ataques que não causem KO.</td>
+    </tr>
+    <tr>
+      <td><img src="https://img.pokemondb.net/sprites/home/normal/heatran.png" class="pokemon-icon" alt="Heatran">Heatran</td>
+      <td>70</td>
+      <td>"Plate of Firespit Island" - Firespit Island</td>
+      <td>Use Mud Balls para quebrar a armadura antes de capturar.</td>
+    </tr>
+    <tr>
+      <td><img src="https://img.pokemondb.net/sprites/home/normal/cresselia.png" class="pokemon-icon" alt="Cresselia">Cresselia</td>
+      <td>70</td>
+      <td>"Plate of Moonview Arena" - Coronet Highlands</td>
+      <td>Use Smoke Bombs para se esconder das ilusões.</td>
+    </tr>
+    <tr>
+      <td><img src="https://img.pokemondb.net/sprites/home/normal/regigigas.png" class="pokemon-icon" alt="Regigigas">Regigigas</td>
+      <td>70</td>
+      <td>"Plate of Snowpoint Temple" - Snowpoint Temple</td>
+      <td>Leve os três Regis antes de entrar. Use status para facilitar.</td>
+    </tr>
+    <tr>
+      <td><img src="https://img.pokemondb.net/sprites/home/normal/giratina-altered.png" class="pokemon-icon" alt="Giratina">Giratina</td>
+      <td>70</td>
+      <td>"On the Trail of Giratina" - Turnback Cave</td>
+      <td>Prepare-se para duas batalhas. Use status e bolas fortes.</td>
+    </tr>
+    <tr>
+      <td><img src="https://img.pokemondb.net/sprites/home/normal/tornadus.png" class="pokemon-icon" alt="Tornadus">Tornadus / Thundurus / Landorus</td>
+      <td>70</td>
+      <td>Missão "Incarnate Forces of Hisui"</td>
+      <td>Espere clima específico e use bolas à distância.</td>
+    </tr>
+    <tr>
+      <td><img src="https://img.pokemondb.net/sprites/home/normal/enamorus.png" class="pokemon-icon" alt="Enamorus">Enamorus</td>
+      <td>70</td>
+      <td>Após os 3 - Scarlet Bog</td>
+      <td>Use Smoke Bombs e Jet Balls para capturar sem ser visto.</td>
+    </tr>
+    <tr>
+      <td><img src="https://img.pokemondb.net/sprites/home/normal/shaymin-land.png" class="pokemon-icon" alt="Shaymin">Shaymin</td>
+      <td>70</td>
+      <td>Save de Sword/Shield - Pedido "A Token of Gratitude"</td>
+      <td>Use Stealth Spray e bolas rápidas como Feather Balls.</td>
+    </tr>
+    <tr>
+      <td><img src="https://img.pokemondb.net/sprites/home/normal/darkrai.png" class="pokemon-icon" alt="Darkrai">Darkrai</td>
+      <td>70</td>
+      <td>Save de BDSP - Pedido "The Darksome Nightmare"</td>
+      <td>Enfrente à noite. Use status e bolas fortes.</td>
+    </tr>
+    <tr>
+      <td><img src="https://img.pokemondb.net/sprites/home/normal/arceus.png" class="pokemon-icon" alt="Arceus">Arceus</td>
+      <td>75</td>
+      <td>Completar Pokédex - Templo de Sinnoh</td>
+      <td>Use todos os tipos de Pokémon. Persistência é essencial.</td>
+    </tr>
+  </tbody>
+</table>
+
+<script>
+  function sortTable(col) {
+    const table = document.getElementById("legendaryTable");
+    let switching = true;
+    let dir = "asc";
+    let switchcount = 0;
+
+    while (switching) {
+      switching = false;
+      const rows = table.rows;
+
+      for (let i = 1; i < rows.length - 1; i++) {
+        let shouldSwitch = false;
+        const x = rows[i].getElementsByTagName("TD")[col];
+        const y = rows[i + 1].getElementsByTagName("TD")[col];
+
+        let xContent = x.textContent || x.innerText;
+        let yContent = y.textContent || y.innerText;
+
+        if (
