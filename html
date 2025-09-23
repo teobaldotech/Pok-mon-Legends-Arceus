@@ -1,145 +1,182 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Pokémon Lendários - Legends Arceus</title>
-  <style>
-    body {
-      font-family: 'Segoe UI', sans-serif;
-      background-color: #f0f4f8;
-      margin: 0;
-      padding: 20px;
-    }
-    h1 {
-      text-align: center;
-      color: #2c3e50;
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 20px;
-      background-color: white;
-    }
-    th, td {
-      padding: 12px;
-      border: 1px solid #ddd;
-      text-align: left;
-      vertical-align: middle;
-    }
-    th {
-      background-color: #3498db;
-      color: white;
-      cursor: pointer;
-      position: relative;
-    }
-    th.active {
-      background-color: #2980b9;
-    }
-    .sort-icon::after {
-      content: '';
-      margin-left: 6px;
-      font-size: 12px;
-    }
-    th.asc .sort-icon::after {
-      content: '▲';
-    }
-    th.desc .sort-icon::after {
-      content: '▼';
-    }
-    tr:hover {
-      background-color: #f2f2f2;
-    }
-    img.pokemon-icon {
-      width: 32px;
-      height: 32px;
-      vertical-align: middle;
-      margin-right: 8px;
-    }
-    @media (max-width: 600px) {
-      table, thead, tbody, th, td, tr {
-        display: block;
-      }
-      thead {
-        display: none;
-      }
-      tr {
-        margin-bottom: 15px;
-      }
-      td {
-        border: none;
-        position: relative;
-        padding-left: 50%;
-      }
-      td::before {
-        position: absolute;
-        left: 10px;
-        top: 12px;
-        white-space: nowrap;
-        font-weight: bold;
-      }
-      td:nth-of-type(1)::before { content: "Pokémon"; }
-      td:nth-of-type(2)::before { content: "Nível"; }
-      td:nth-of-type(3)::before { content: "Localização / Missão"; }
-      td:nth-of-type(4)::before { content: "Dica de Captura"; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pokémon Lendários - Legends Arceus</title>
+<style>
+  body {
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #1e1e2f;
+    color: #f0f0f0;
+    margin: 0;
+    padding: 20px;
+  }
+  h1 {
+    text-align: center;
+    color: #f39c12;
+    text-shadow: 1px 1px #000;
+  }
+  .grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+    gap: 20px;
+    margin-top: 30px;
+  }
+  .card {
+    background: #2c3e50;
+    border-radius: 15px;
+    padding: 15px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+  }
+  .card img {
+    display: block;
+    margin: 0 auto 10px auto;
+    width: 64px;
+    height: 64px;
+  }
+  .card h2 {
+    font-size: 1.2em;
+    text-align: center;
+    margin: 5px 0;
+    color: #f1c40f;
+  }
+  .card p {
+    font-size: 0.9em;
+    margin: 5px 0;
+  }
+  .label {
+    font-weight: bold;
+    color: #ecf0f1;
+  }
+</style>
 </head>
 <body>
 
 <h1>Pokémon Lendários - Legends Arceus</h1>
 
-<table id="legendaryTable">
-  <thead>
-    <tr>
-      <th onclick="sortTable(0)">Pokémon <span class="sort-icon"></span></th>
-      <th onclick="sortTable(1)">Nível <span class="sort-icon"></span></th>
-      <th onclick="sortTable(2)">Localização / Missão <span class="sort-icon"></span></th>
-      <th onclick="sortTable(3)">Dica de Captura <span class="sort-icon"></span></th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr><td><img src="https://img.pokemondb.net/sprites/home/normal/dialga.png" class="pokemon-icon">Dialga</td><td>65</td><td>História principal - Templo de Sinnoh</td><td>Use Ultra Balls após enfraquecer. Evite ataques tipo Dragão.</td></tr>
-    <tr><td><img src="https://img.pokemondb.net/sprites/home/normal/palkia.png" class="pokemon-icon">Palkia</td><td>65</td><td>História principal - Templo de Sinnoh</td><td>Use status como Sleep ou Paralysis para facilitar a captura.</td></tr>
-    <tr><td><img src="https://img.pokemondb.net/sprites/home/normal/manaphy.png" class="pokemon-icon">Manaphy & Phione</td><td>50</td><td>Pedido "The Sea’s Legend" - Cobalt Coastlands</td><td>Use Stealth Spray para se aproximar sem ser visto.</td></tr>
-    <tr><td><img src="https://img.pokemondb.net/sprites/home/normal/uxie.png" class="pokemon-icon">Uxie / Mesprit / Azelf</td><td>70</td><td>Missão "Plates of the Lakes" - Lagos de Hisui</td><td>Use Jet Balls e ataques que não causem KO.</td></tr>
-    <tr><td><img src="https://img.pokemondb.net/sprites/home/normal/heatran.png" class="pokemon-icon">Heatran</td><td>70</td><td>"Plate of Firespit Island" - Firespit Island</td><td>Use Mud Balls para quebrar a armadura antes de capturar.</td></tr>
-    <tr><td><img src="https://img.pokemondb.net/sprites/home/normal/cresselia.png" class="pokemon-icon">Cresselia</td><td>70</td><td>"Plate of Moonview Arena" - Coronet Highlands</td><td>Use Smoke Bombs para se esconder das ilusões.</td></tr>
-    <tr><td><img src="https://img.pokemondb.net/sprites/home/normal/regigigas.png" class="pokemon-icon">Regigigas</td><td>70</td><td>"Plate of Snowpoint Temple" - Snowpoint Temple</td><td>Leve os três Regis antes de entrar. Use status para facilitar.</td></tr>
-    <tr><td><img src="https://img.pokemondb.net/sprites/home/normal/giratina-altered.png" class="pokemon-icon">Giratina</td><td>70</td><td>"On the Trail of Giratina" - Turnback Cave</td><td>Prepare-se para duas batalhas. Use status e bolas fortes.</td></tr>
-    <tr><td><img src="https://img.pokemondb.net/sprites/home/normal/tornadus.png" class="pokemon-icon">Tornadus / Thundurus / Landorus</td><td>70</td><td>Missão "Incarnate Forces of Hisui"</td><td>Espere clima específico e use bolas à distância.</td></tr>
-    <tr><td><img src="https://img.pokemondb.net/sprites/home/normal/enamorus.png" class="pokemon-icon">Enamorus</td><td>70</td><td>Após os 3 - Scarlet Bog</td><td>Use Smoke Bombs e Jet Balls para capturar sem ser visto.</td></tr>
-    <tr><td><img src="https://img.pokemondb.net/sprites/home/normal/shaymin-land.png" class="pokemon-icon">Shaymin</td><td>70</td><td>Save de Sword/Shield - Pedido "A Token of Gratitude"</td><td>Use Stealth Spray e bolas rápidas como Feather Balls.</td></tr>
-    <tr><td><img src="https://img.pokemondb.net/sprites/home/normal/darkrai.png" class="pokemon-icon">Darkrai</td><td>70</td><td>Save de BDSP - Pedido "The Darksome Nightmare"</td><td>Enfrente à noite. Use status e bolas fortes.</td></tr>
-    <tr><td><img src="https://img.pokemondb.net/sprites/home/normal/arceus.png" class="pokemon-icon">Arceus</td><td>75</td><td>Completar Pokédex - Templo de Sinnoh</td><td>Use todos os tipos de Pokémon. Persistência é essencial.</td></tr>
-  </tbody>
-</table>
+<div class="grid-container">
 
-<script>
-  function sortTable(col) {
-    const table = document.getElementById("legendaryTable");
-    const headers = table.querySelectorAll("th");
-    let switching = true;
-    let dir = "asc";
-    let switchcount = 0;
+  <div class="card">
+    <img src="https://img.pokemondb.net/sprites/home/normal/dialga.png" alt="Dialga">
+    <h2>Dialga</h2>
+    <p><span class="label">Nível:</span> 65</p>
+    <p><span class="label">Localização / Missão:</span> História principal - Templo de Sinnoh</p>
+    <p><span class="label">Dica de Captura:</span> Use Ultra Balls após enfraquecer. Evite ataques tipo Dragão.</p>
+  </div>
 
-    headers.forEach(th => th.classList.remove("asc", "desc", "active"));
+  <div class="card">
+    <img src="https://img.pokemondb.net/sprites/home/normal/palkia.png" alt="Palkia">
+    <h2>Palkia</h2>
+    <p><span class="label">Nível:</span> 65</p>
+    <p><span class="label">Localização / Missão:</span> História principal - Templo de Sinnoh</p>
+    <p><span class="label">Dica de Captura:</span> Use status como Sleep ou Paralysis para facilitar a captura.</p>
+  </div>
 
-    while (switching) {
-      switching = false;
-      const rows = table.rows;
+  <div class="card">
+    <img src="https://img.pokemondb.net/sprites/home/normal/arceus.png" alt="Arceus">
+    <h2>Arceus</h2>
+    <p><span class="label">Nível:</span> 75</p>
+    <p><span class="label">Localização / Missão:</span> Completar Pokédex - Templo de Sinnoh</p>
+    <p><span class="label">Dica de Captura:</span> Use todos os tipos de Pokémon. Persistência é essencial.</p>
+  </div>
 
-      for (let i = 1; i < rows.length - 1; i++) {
-        let shouldSwitch = false;
-        const x = rows[i].getElementsByTagName("TD")[col];
-        const y = rows[i + 1].getElementsByTagName("TD")[col];
+  <div class="card">
+    <img src="https://img.pokemondb.net/sprites/home/normal/manaphy.png" alt="Manaphy & Phione">
+    <h2>Manaphy & Phione</h2>
+    <p><span class="label">Nível:</span> 50</p>
+    <p><span class="label">Localização / Missão:</span> Pedido "The Sea’s Legend" - Cobalt Coastlands</p>
+    <p><span class="label">Dica de Captura:</span> Use Stealth Spray para se aproximar sem ser visto.</p>
+  </div>
 
-        let xContent = x.textContent || x.innerText;
-        let yContent = y.textContent || y.innerText;
+  <div class="card">
+    <img src="https://img.pokemondb.net/sprites/home/normal/uxie.png" alt="Uxie / Mesprit / Azelf">
+    <h2>Uxie / Mesprit / Azelf</h2>
+    <p><span class="label">Nível:</span> 70</p>
+    <p><span class="label">Localização / Missão:</span> Missão "Plates of the Lakes" - Lagos de Hisui</p>
+    <p><span class="label">Dica de Captura:</span> Use Jet Balls e ataques que não causem KO.</p>
+  </div>
 
-        const isNumeric = !isNaN(parseFloat(xContent)) && !isNaN(parseFloat(yContent));
+  <div class="card">
+    <img src="https://img.pokemondb.net/sprites/home/normal/heatran.png" alt="Heatran">
+    <h2>Heatran</h2>
+    <p><span class="label">Nível:</span> 70</p>
+    <p><span class="label">Localização / Missão:</span> "Plate of Firespit Island" - Firespit Island</p>
+    <p><span class="label">Dica de Captura:</span> Use Mud Balls para quebrar a armadura antes de capturar.</p>
+  </div>
 
-        if (isNumeric) {
-          xContent = parseFloat(xContent);
-          yContent = parseFloat(yContent);
-        } else {
+  <div class="card">
+    <img src="https://img.pokemondb.net/sprites/home/normal/cresselia.png" alt="Cresselia">
+    <h2>Cresselia</h2>
+    <p><span class="label">Nível:</span> 70</p>
+    <p><span class="label">Localização / Missão:</span> "Plate of Moonview Arena" - Coronet Highlands</p>
+    <p><span class="label">Dica de Captura:</span> Use Smoke Bombs para se esconder das ilusões.</p>
+  </div>
+
+  <div class="card">
+    <img src="https://img.pokemondb.net/sprites/home/normal/regigigas.png" alt="Regigigas">
+    <h2>Regigigas</h2>
+    <p><span class="label">Nível:</span> 70</p>
+    <p><span class="label">Localização / Missão:</span> "Plate of Snowpoint Temple" - Snowpoint Temple</p>
+    <p><span class="label">Dica de Captura:</span> Leve os três Regis antes de entrar. Use status para facilitar.</p>
+  </div>
+
+  <div class="card">
+    <img src="https://img.pokemondb.net/sprites/home/normal/giratina-altered.png" alt="Giratina">
+    <h2>Giratina (Altered / Origin Forme)</h2>
+    <p><span class="label">Nível:</span> 70 / 75</p>
+    <p><span class="label">Localização / Missão:</span> "On the Trail of Giratina" - Turnback Cave</p>
+    <p><span class="label">Dica de Captura:</span> Prepare-se para duas batalhas. Use status e bolas fortes.</p>
+  </div>
+
+  <div class="card">
+    <img src="https://img.pokemondb.net/sprites/home/normal/tornadus.png" alt="Tornadus / Thundurus / Landorus">
+    <h2>Tornadus / Thundurus / Landorus</h2>
+    <p><span class="label">Nível:</span> 70</p>
+    <p><span class="label">Localização / Missão:</span> Missão "Incarnate Forces of Hisui"</p>
+    <p><span class="label">Dica de Captura:</span> Espere clima específico e use bolas à distância.</p>
+  </div>
+
+  <div class="card">
+    <img src="https://img.pokemondb.net/sprites/home/normal/enamorus.png" alt="Enamorus">
+    <h2>Enamorus</h2>
+    <p><span class="label">Nível:</span> 70</p>
+    <p><span class="label">Localização / Missão:</span> Após os 3 - Scarlet Bog</p>
+    <p><span class="label">Dica de Captura:</span> Use Smoke Bombs e Jet Balls para capturar sem ser visto.</p>
+  </div>
+
+  <div class="card">
+    <img src="https://img.pokemondb.net/sprites/home/normal/shaymin-land.png" alt="Shaymin">
+    <h2>Shaymin (Land / Sky Forme)</h2>
+    <p><span class="label">Nível:</span> 70</p>
+    <p><span class="label">Localização / Missão:</span> Save de Sword/Shield - Pedido "A Token of Gratitude"</p>
+    <p><span class="label">Dica de Captura:</span> Use Stealth Spray e bolas rápidas como Feather Balls.</p>
+  </div>
+
+  <div class="card">
+    <img src="https://img.pokemondb.net/sprites/home/normal/darkrai.png" alt="Darkrai">
+    <h2>Darkrai</h2>
+    <p><span class="label">Nível:</span> 70</p>
+    <p><span class="label">Localização / Missão:</span> Save de BDSP - Pedido "The Darksome Nightmare"</p>
+    <p><span class="label">Dica de Captura:</span> Enfrente à noite. Use status e bolas fortes.</p>
+  </div>
+
+  <div class="card">
+    <img src="https://img.pokemondb.net/sprites/home/normal/kubfu.png" alt="Kubfu">
+    <h2>Kubfu</h2>
+    <p><span class="label">Nível:</span> 40</p>
+    <p><span class="label">Localização / Missão:</span> Pedido "The Way of the Fist" - Crimson Mirelands</p>
+    <p><span class="label">Dica de Captura:</span> Use status como Sleep e bolas à distância. Evite atacar demais.</p>
+  </div>
+
+  <div class="card">
+    <img src="https://img.pokemondb.net/sprites/home/normal/urshifu-single-strike.png" alt="Urshifu Single Strike">
+    <h2>Urshifu (Single Strike)</h2>
+    <p><span class="label">Nível:</span> 70</p>
+    <p><span class="label">Localização / Missão:</span> Evolução de Kubfu - Dojo da Corda</p>
+    <p><span class="
